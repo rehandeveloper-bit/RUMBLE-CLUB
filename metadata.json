@@ -1,0 +1,8 @@
+{
+  "name": "Rumble Club",
+  "description": "3D multiplayer obstacle course battle royale game with physics obstacles, 5 original arenas, AI practice, and real-time WebSocket multiplayer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

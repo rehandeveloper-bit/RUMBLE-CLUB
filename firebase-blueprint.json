@@ -1,0 +1,310 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Persistent player profile, XP/level, daily login streak, cosmetic unlocks, and career stats for an authenticated Challenger.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID matching the document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "nickname": {
+          "type": "string",
+          "description": "Sanitized player display name.",
+          "minLength": 1,
+          "maxLength": 20
+        },
+        "coins": {
+          "type": "number",
+          "description": "Arena coin balance."
+        },
+        "xp": {
+          "type": "number",
+          "description": "Total experience points earned."
+        },
+        "level": {
+          "type": "number",
+          "description": "Computed player progression level."
+        },
+        "crowns": {
+          "type": "number",
+          "description": "Total championship crowns won."
+        },
+        "wins": {
+          "type": "number",
+          "description": "Total match victories."
+        },
+        "matchesPlayed": {
+          "type": "number",
+          "description": "Total matches completed."
+        },
+        "qualifications": {
+          "type": "number",
+          "description": "Total round qualifications."
+        },
+        "bestRank": {
+          "type": "number",
+          "description": "Best placement achieved across matches."
+        },
+        "bestTimeSec": {
+          "type": "number",
+          "description": "Fastest race completion time in seconds."
+        },
+        "dailyLoginStreak": {
+          "type": "number",
+          "description": "Consecutive UTC days daily reward claimed."
+        },
+        "lastDailyClaimDate": {
+          "type": "string",
+          "maxLength": 10
+        },
+        "unlockedCharacters": {
+          "type": "array",
+          "description": "List of unlocked playable character IDs."
+        },
+        "unlockedSkins": {
+          "type": "array",
+          "description": "List of unlocked skin IDs."
+        },
+        "unlockedCostumes": {
+          "type": "array",
+          "description": "List of unlocked costume IDs."
+        },
+        "unlockedFaces": {
+          "type": "array",
+          "description": "List of unlocked face design IDs."
+        },
+        "unlockedCelebrations": {
+          "type": "array",
+          "description": "List of unlocked celebration animation IDs."
+        },
+        "unlockedVictoryPoses": {
+          "type": "array",
+          "description": "List of unlocked victory pose IDs."
+        },
+        "unlockedAccessories": {
+          "type": "array",
+          "description": "List of unlocked hat and trail IDs."
+        },
+        "equippedCharacterId": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "equippedSkinId": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "equippedCostumeId": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "equippedFaceId": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "equippedHatId": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "equippedCelebrationId": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "equippedVictoryPoseId": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "equippedTrailId": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "nickname",
+        "coins",
+        "xp",
+        "level",
+        "crowns",
+        "wins",
+        "matchesPlayed",
+        "qualifications",
+        "dailyLoginStreak",
+        "unlockedCharacters",
+        "unlockedSkins",
+        "unlockedCostumes",
+        "unlockedFaces",
+        "unlockedCelebrations",
+        "unlockedVictoryPoses",
+        "unlockedAccessories",
+        "equippedCharacterId",
+        "equippedSkinId",
+        "equippedCostumeId",
+        "equippedFaceId",
+        "equippedHatId",
+        "equippedCelebrationId",
+        "equippedVictoryPoseId",
+        "equippedTrailId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MatchHistoryRecord": {
+      "title": "MatchHistoryRecord",
+      "description": "Individual completed match summary stored in the owner's matches subcollection.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "matchId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "mode": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "mapId": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "mapName": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "rank": {
+          "type": "number"
+        },
+        "qualified": {
+          "type": "boolean"
+        },
+        "won": {
+          "type": "boolean"
+        },
+        "coinsEarned": {
+          "type": "number"
+        },
+        "xpEarned": {
+          "type": "number"
+        },
+        "durationSec": {
+          "type": "number"
+        },
+        "playedAt": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "matchId",
+        "mode",
+        "mapId",
+        "mapName",
+        "qualified",
+        "won",
+        "coinsEarned",
+        "xpEarned",
+        "playedAt",
+        "createdAt"
+      ]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public non-PII leaderboard standings for authenticated players.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20
+        },
+        "crowns": {
+          "type": "number"
+        },
+        "wins": {
+          "type": "number"
+        },
+        "level": {
+          "type": "number"
+        },
+        "bestTimeSec": {
+          "type": "number"
+        },
+        "skinId": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "name",
+        "crowns",
+        "wins",
+        "level",
+        "skinId",
+        "isPublic",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Private owner-only persistent player profile document."
+    },
+    "/users/{userId}/matches/{matchId}": {
+      "schema": {
+        "$ref": "#/entities/MatchHistoryRecord"
+      },
+      "description": "Private owner-only recent match history subcollection."
+    },
+    "/leaderboard/{entryId}": {
+      "schema": {
+        "$ref": "#/entities/LeaderboardEntry"
+      },
+      "description": "Public non-PII leaderboard standings keyed by Firebase UID."
+    }
+  }
+}
